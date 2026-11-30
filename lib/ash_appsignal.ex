@@ -8,9 +8,6 @@ defmodule AshAppsignal do
   """
 
   use Ash.Tracer
-  require Appsignal.Utils
-  @monitor Appsignal.Utils.compile_env(:appsignal, :appsignal_monitor, Appsignal.Monitor)
-  @table :"$appsignal_registry"
 
   @impl Ash.Tracer
   def start_span(type, name) do
@@ -58,7 +55,7 @@ defmodule AshAppsignal do
   @impl Ash.Tracer
   def set_span_context(%{appsignal_span: appsignal_span}) do
     if appsignal_span do
-      register(%{appsignal_span | pid: self()})
+      Appsignal.Tracer.register_current(appsignal_span)
       Process.put(:parent_appsignal_span, appsignal_span)
     end
 
@@ -127,18 +124,5 @@ defmodule AshAppsignal do
 
   defp current_appsignal_span do
     Appsignal.Tracer.current_span() || Process.get(:parent_appsignal_span)
-  end
-
-  defp register(%Appsignal.Span{pid: pid} = span) do
-    if insert({pid, span}) do
-      @monitor.add()
-      span
-    end
-  end
-
-  defp insert(span) do
-    :ets.insert(@table, span)
-  rescue
-    ArgumentError -> nil
   end
 end
