@@ -11,6 +11,15 @@ See [Conventional Commits](Https://conventionalcommits.org) for commit guideline
 
 <!-- changelog -->
 
+## [v0.2.6](https://github.com/ash-project/ash_appsignal/compare/v0.2.5...v0.2.6) (2026-11-30)
+
+
+
+
+### Bug Fixes:
+
+* Register the span context through AppSignal's API (#159) by unflxw
+
 ## [v0.2.5](https://github.com/ash-project/ash_appsignal/compare/v0.2.4...v0.2.5) (2026-10-25)
 
 
